@@ -295,7 +295,6 @@ function compare_tables($db1, $db2) {
 
 
 function compare_connect($library, $type, $host, $user, $pass, $name, $prefix, $gitdir) {
-
     // Mini bootstrap to get access to moodle_database services.
     // (note it's not perfect, exceptions and other stuff is not
     // available but works for normal operations).
@@ -309,6 +308,10 @@ function compare_connect($library, $type, $host, $user, $pass, $name, $prefix, $
         $CFG->admin = 'admin';
 
         class moodle_exception extends Exception {} // Dummy moodle_exception, dont want the whole setuplib to be loaded.
+    }
+
+    if (!defined('PHPUNIT_TEST')) {
+        define('PHPUNIT_TEST', false);
     }
 
     $classname = "{$type}_{$library}_moodle_database";
